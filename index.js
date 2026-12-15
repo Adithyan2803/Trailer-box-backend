@@ -12,6 +12,10 @@ import onlyonflixroute from "./routes/onlynetflix.js"
 
 
 dotenv.config();
+
+import dns from "dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 var app = express();
 app.use(cors());
 app.use(express.json());
