@@ -1,9 +1,10 @@
 import express from "express";
 import mongoose from "mongoose";
 import Movie_Model from "../models/Movie.js";
+import { authenticateAdmin } from "../middleware/auth.js";
 const router = express.Router();
 
-router.post("/moviepage/insert", async (req, res) => {
+router.post("/moviepage/insert", authenticateAdmin, async (req, res) => {
     //for popular movies
     const {
       image,
@@ -57,7 +58,7 @@ router.post("/moviepage/insert", async (req, res) => {
     }
   });
 
-  router.delete("/movies/:id", async (req, res) => {
+  router.delete("/movies/:id", authenticateAdmin, async (req, res) => {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ message: "Invalid movie ID" });

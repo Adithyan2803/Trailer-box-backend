@@ -2,8 +2,9 @@ import express from "express";
 import mongoose from "mongoose";
 const router=express.Router();
 import HomeModel from "../models/Homepage.js";
+import { authenticateAdmin } from "../middleware/auth.js";
 
-router.post("/insert", async (req, res) => {
+router.post("/insert", authenticateAdmin, async (req, res) => {
   //for home page movie
   const { bgimage, titleimage, description, matchstring } = req.body;
   try {
@@ -31,7 +32,7 @@ router.get("/homemovie", async (req, res) => {
   }
 });
 
-router.delete("/homemovie/:id", async (req, res) => {
+router.delete("/homemovie/:id", authenticateAdmin, async (req, res) => {
   const { id } = req.params;
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return res.status(400).json({ message: "Invalid entry ID" });

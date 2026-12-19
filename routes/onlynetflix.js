@@ -1,9 +1,10 @@
 import express from "express";
 import mongoose from "mongoose";
 import netflixmodel from "../models/Onlynetflix.js";
+import { authenticateAdmin } from "../middleware/auth.js";
 const router=express.Router();
 
-router.post("/onlynetflix", async (req,res) => {
+router.post("/onlynetflix", authenticateAdmin, async (req,res) => {
    const {image,name,year,duration,director,cast,writers,rating,description,trailerurl,} = req.body;
    try {
     const onlyonflix = new netflixmodel({
@@ -41,7 +42,7 @@ router.get("/onlyonnetflix/:id",async (req,res) => {
     }
 })
 
-router.delete("/onlyonnetflix/:id", async (req, res) => {
+router.delete("/onlyonnetflix/:id", authenticateAdmin, async (req, res) => {
   const { id } = req.params;
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return res.status(400).json({ message: "Invalid movie ID" });
