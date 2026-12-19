@@ -1,5 +1,6 @@
-import express from "express"
-import netflixmodel from "../models/Onlynetflix.js"
+import express from "express";
+import mongoose from "mongoose";
+import netflixmodel from "../models/Onlynetflix.js";
 const router=express.Router();
 
 router.post("/onlynetflix", async (req,res) => {
@@ -39,5 +40,22 @@ router.get("/onlyonnetflix/:id",async (req,res) => {
         
     }
 })
+
+router.delete("/onlyonnetflix/:id", async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: "Invalid movie ID" });
+  }
+  try {
+    const deleted = await netflixmodel.findByIdAndDelete(id);
+    if (!deleted) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+    res.status(200).json({ message: "Deleted successfully", deleted });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Error deleting movie" });
+  }
+});
 
 export default router;

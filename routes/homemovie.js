@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 const router=express.Router();
 import HomeModel from "../models/Homepage.js";
 
@@ -27,6 +28,23 @@ router.get("/homemovie", async (req, res) => {
     res.status(200).json(home);
   } catch (error) {
     console.log("error fetching");
+  }
+});
+
+router.delete("/homemovie/:id", async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: "Invalid entry ID" });
+  }
+  try {
+    const deleted = await HomeModel.findByIdAndDelete(id);
+    if (!deleted) {
+      return res.status(404).json({ message: "Home entry not found" });
+    }
+    res.status(200).json({ message: "Deleted successfully", deleted });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Error deleting home entry" });
   }
 });
 

@@ -61,4 +61,21 @@ router.get("/bbmovies/:id", async (req, res) => {
   }
 });
 
+router.delete("/bbmovies/:id", async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: "Invalid movie ID" });
+  }
+  try {
+    const deleted = await blockbuster_model.findByIdAndDelete(id);
+    if (!deleted) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+    res.status(200).json({ message: "Deleted successfully", deleted });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Error deleting movie" });
+  }
+});
+
 export default router;
